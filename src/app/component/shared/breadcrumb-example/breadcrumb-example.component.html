@@ -1,0 +1,12 @@
+<nav class="breadcrumb-example" aria-label="Ejemplo de breadcrumb">
+  @for (item of items; track item.label; let last = $last) {
+    @if (item.url !== null) {
+      <a [routerLink]="item.url" class="breadcrumb-example__link">{{ item.label }}</a>
+    } @else {
+      <span class="breadcrumb-example__current">{{ item.label }}</span>
+    }
+    @if (!last) {
+      <span class="breadcrumb-example__separator" aria-hidden="true">/</span>
+    }
+  }
+</nav>

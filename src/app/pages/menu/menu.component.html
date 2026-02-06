@@ -1,0 +1,80 @@
+<div class="menu-page" @pageAnimations>
+  <app-hero-section
+    [title]="hero.title"
+    [subtitle]="hero.subtitle">
+  </app-hero-section>
+
+  <!-- Introducción -->
+  <section class="menu-intro">
+    <div class="menu-intro__content">
+      <app-section-header
+        title="Elementos del menú"
+        subtitle="Cada enlace del menú te lleva a una sección específica del sitio. Como en una armería bien organizada, la estructura clara facilita encontrar la información que buscas sobre normativa, licencias y recursos del sector."
+        [centered]="true"
+        accent="gold">
+      </app-section-header>
+    </div>
+  </section>
+
+  <!-- Tarjetas de ítems del menú -->
+  <section class="menu-items-section">
+    <div class="menu-items-grid">
+      @for (item of menuItems; track item.id) {
+        <div class="animate-item">
+          <app-menu-item-card
+            [title]="item.title"
+            [description]="item.description"
+            [path]="item.path"
+            [icon]="item.icon"
+            [accent]="item.accent"
+            [features]="item.features">
+          </app-menu-item-card>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Estadísticas -->
+  <section class="menu-stats-wrapper">
+    <app-stats-section [stats]="stats"></app-stats-section>
+  </section>
+
+  <!-- Secciones informativas -->
+  <section class="menu-tips-section">
+    <app-section-header
+      title="Guía de navegación"
+      subtitle="Consejos para aprovechar al máximo la estructura del menú y acceder de forma eficiente a la información."
+      [centered]="true"
+      accent="steel">
+    </app-section-header>
+    <div class="menu-tips-grid">
+      @for (section of sections; track section.id) {
+        <div class="animate-item">
+          <app-tips-card
+            [title]="section.title"
+            [description]="section.description"
+            [tips]="section.tips">
+          </app-tips-card>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section class="menu-cta">
+    <div class="menu-cta__content" @fadeInUp>
+      <div class="menu-cta__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+      </div>
+      <h2 class="menu-cta__title">Explora el sitio</h2>
+      <p class="menu-cta__text">
+        Utiliza el menú superior para navegar entre secciones, o la búsqueda para encontrar
+        información específica sobre normativa, licencias y categorías de armas.
+      </p>
+    </div>
+  </section>
+</div>

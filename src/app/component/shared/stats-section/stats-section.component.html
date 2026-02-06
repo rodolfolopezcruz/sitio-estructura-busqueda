@@ -1,0 +1,8 @@
+<section class="stats">
+  <div class="stats__grid">
+    <div *ngFor="let stat of stats" class="stat-item">
+      <span class="stat-item__value">{{ stat.value }}{{ stat.suffix ?? '' }}</span>
+      <span class="stat-item__label">{{ stat.label }}</span>
+    </div>
+  </div>
+</section>

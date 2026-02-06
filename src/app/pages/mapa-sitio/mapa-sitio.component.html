@@ -1,0 +1,78 @@
+<div class="mapa-sitio" @pageEnter>
+  <app-hero-section
+    [title]="hero.title"
+    [subtitle]="hero.subtitle">
+  </app-hero-section>
+
+  <section class="mapa-intro">
+    <div class="mapa-intro__inner">
+      <app-section-header
+        [title]="intro.title"
+        [subtitle]="intro.subtitle"
+        [centered]="true"
+        accent="gold">
+      </app-section-header>
+    </div>
+  </section>
+
+  <section class="mapa-sections">
+    <div class="mapa-sections__inner">
+      @for (section of sections; track section.id) {
+        <div class="mapa-section">
+          <app-section-header
+            [title]="section.title"
+            [subtitle]="section.subtitle"
+            [accent]="section.accent">
+          </app-section-header>
+          <div class="mapa-section__links">
+            @for (link of section.links; track link.path) {
+              <div class="mapa-link-item">
+                <app-sitemap-link-card
+                  [title]="link.title"
+                  [description]="link.description"
+                  [path]="link.path"
+                  [icon]="link.icon"
+                  [accent]="section.accent">
+                </app-sitemap-link-card>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="mapa-info">
+    <div class="mapa-info__inner">
+      <app-section-header
+        title="¿Por qué usar el mapa del sitio?"
+        subtitle="En un sitio de información sobre venta de armas y normativa, la claridad estructural es fundamental."
+        [centered]="true"
+        accent="steel">
+      </app-section-header>
+      <div class="mapa-info__grid">
+        @for (card of infoCards; track card.title) {
+          <div class="mapa-info-item">
+            <app-info-card
+              [title]="card.title"
+              [description]="card.description"
+              [icon]="card.icon"
+              [accent]="card.accent">
+            </app-info-card>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="mapa-cta">
+    <div class="mapa-cta__content">
+      <h2 class="mapa-cta__title">¿No encuentras lo que buscas?</h2>
+      <p class="mapa-cta__text">
+        Usa la <a routerLink="/busqueda" class="mapa-cta__link">búsqueda</a> del sitio
+        o explora el <a routerLink="/menu" class="mapa-cta__link">menú</a> para
+        acceder a normativa, licencias y recursos sobre el sector armamentístico.
+      </p>
+    </div>
+  </section>
+</div>

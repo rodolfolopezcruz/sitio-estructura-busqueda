@@ -1,0 +1,58 @@
+<div class="inicio" @fadeInUp>
+  <app-hero-section
+    [title]="hero.title"
+    [subtitle]="hero.subtitle">
+  </app-hero-section>
+
+  <section class="intro-section">
+    <div class="intro-section__content">
+      <h2 class="section-title" @slideIn>Información Especializada</h2>
+      <p class="intro-text">
+        Este sitio proporciona información de referencia sobre el sector armamentístico,
+        normativa vigente, requisitos legales y buenas prácticas de seguridad.
+        Consulta nuestros recursos para mantenerte informado.
+      </p>
+    </div>
+  </section>
+
+  <section class="cards-section">
+    <h2 class="section-title section-title--centered">Recursos Principales</h2>
+    <div class="cards-grid">
+      @for (card of infoCards; track card.title) {
+        <div class="animate-item">
+          <app-info-card
+            [title]="card.title"
+            [description]="card.description"
+            [icon]="card.icon"
+            [accent]="card.accent">
+          </app-info-card>
+        </div>
+      }
+    </div>
+  </section>
+
+  <app-stats-section [stats]="stats"></app-stats-section>
+
+  <section class="categories-section">
+    <h2 class="section-title section-title--centered">Categorías</h2>
+    <div class="categories-grid">
+      @for (cat of categories; track cat.id) {
+        <div class="category-card animate-item">
+          <div class="category-card__badge">{{ cat.count }}</div>
+          <h3 class="category-card__name">{{ cat.name }}</h3>
+          <p class="category-card__desc">{{ cat.description }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-section__content">
+      <h2 class="cta-title">¿Necesitas más información?</h2>
+      <p class="cta-text">
+        Explora nuestro menú, mapa del sitio o utiliza la búsqueda para encontrar
+        la información que necesitas sobre normativa, licencias y procedimientos.
+      </p>
+    </div>
+  </section>
+</div>

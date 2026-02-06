@@ -1,0 +1,58 @@
+<div class="breadcrumbs-page" @pageEnter>
+  <app-hero-section
+    [title]="hero.title"
+    [subtitle]="hero.subtitle">
+  </app-hero-section>
+
+  <section class="intro-section animate-block">
+    <div class="intro-section__content">
+      <h2 class="section-title" @titleSlide>{{ intro.title }}</h2>
+      <p class="intro-text">{{ intro.description }}</p>
+    </div>
+  </section>
+
+  <section class="example-section animate-block">
+    <h2 class="section-title section-title--centered">Ejemplo en este sitio</h2>
+    <div class="example-section__box">
+      <app-breadcrumb-example [items]="exampleItems"></app-breadcrumb-example>
+    </div>
+  </section>
+
+  <section class="cards-section">
+    <h2 class="section-title section-title--centered">¿Para qué sirven?</h2>
+    <div class="cards-grid">
+      @for (card of cards; track card.title) {
+        <div class="animate-block card-wrap">
+          <app-info-card
+            [title]="card.title"
+            [description]="card.description"
+            [icon]="card.icon"
+            [accent]="card.accent">
+          </app-info-card>
+        </div>
+      }
+    </div>
+  </section>
+
+  <app-stats-section [stats]="stats"></app-stats-section>
+
+  <section class="tips-section animate-block">
+    <div class="tips-section__inner">
+      <app-tips-card
+        [title]="tips.title"
+        [description]="tips.description"
+        [tips]="tips.tips">
+      </app-tips-card>
+    </div>
+  </section>
+
+  <section class="cta-section animate-block">
+    <div class="cta-section__content">
+      <h2 class="cta-title">Navega con claridad</h2>
+      <p class="cta-text">
+        Usa siempre las migas de pan en la parte superior de la página para saber dónde estás
+        y volver a secciones anteriores. En este sitio aparecen justo debajo del menú principal.
+      </p>
+    </div>
+  </section>
+</div>

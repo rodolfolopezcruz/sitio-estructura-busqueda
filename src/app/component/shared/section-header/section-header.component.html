@@ -1,0 +1,7 @@
+<header class="section-header" [class.section-header--centered]="centered" [attr.data-accent]="accent">
+  <h2 class="section-header__title">{{ title }}</h2>
+  @if (subtitle) {
+    <p class="section-header__subtitle">{{ subtitle }}</p>
+  }
+  <div class="section-header__line"></div>
+</header>

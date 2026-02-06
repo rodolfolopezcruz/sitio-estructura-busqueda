@@ -1,0 +1,7 @@
+.cta-primary {
+  @apply bg-firearm-deep-red text-white hover:bg-firearm-deep-red-hover hover:shadow-lg hover:shadow-firearm-deep-red/30 active:scale-[0.98];
+}
+
+.cta-outline {
+  @apply border-2 border-firearm-deep-red bg-transparent text-firearm-deep-red hover:bg-firearm-deep-red/10 hover:text-white active:scale-[0.98];
+}

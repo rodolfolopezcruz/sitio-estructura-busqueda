@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === TEMA: ARMERÍA LEGAL — EDUCACIÓN Y CUMPLIMIENTO === */
+:root {
+  /* Fondos */
+  --bg-dark: #0a0a0a;
+  --bg-darker: #050505;
+  --surface: #141414;
+  --surface-elevated: #1a1a1a;
+
+  /* Bordes */
+  --border-color: rgba(139, 21, 56, 0.3);
+
+  /* Texto */
+  --text-primary: #f0f0f0;
+  --text-muted: #9ca3af;
+
+  /* Acentos: rojo profundo + metálico */
+  --accent-red: #8b1538;
+  --accent-red-hover: #a01842;
+  --accent-metallic: #9ca3af;
+  --accent-metallic-bright: #d1d5db;
+
+  /* Sombras */
+  --shadow-elevated: 0 8px 30px rgba(0, 0, 0, 0.5);
+
+  /* Transiciones */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+}
+
+/* Reset básico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}

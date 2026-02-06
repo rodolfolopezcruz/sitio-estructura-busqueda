@@ -1,0 +1,16 @@
+<article class="tips-card">
+  <div class="tips-card__header">
+    <h3 class="tips-card__title">{{ title }}</h3>
+    <p class="tips-card__description">{{ description }}</p>
+  </div>
+  @if (tips.length) {
+    <ul class="tips-card__list">
+      @for (tip of tips; track tip; let i = $index) {
+        <li class="tips-card__item" [style.animation-delay]="(i * 80) + 'ms'">
+          <span class="tips-card__number">{{ i + 1 }}</span>
+          <span class="tips-card__text">{{ tip }}</span>
+        </li>
+      }
+    </ul>
+  }
+</article>

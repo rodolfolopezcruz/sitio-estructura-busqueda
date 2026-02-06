@@ -1,0 +1,58 @@
+<div class="elementos-sitio" @pageEnter>
+  <app-hero-section
+    [title]="hero.title"
+    [subtitle]="hero.subtitle">
+  </app-hero-section>
+
+  <app-stats-section [stats]="stats"></app-stats-section>
+
+  @for (seccion of secciones; track seccion.id) {
+    <section class="elementos-section" [attr.data-theme]="seccion.id === 'estructura-principal' ? 'primary' : 'secondary'">
+      <div class="elementos-section__inner">
+        <div class="animate-block">
+          <app-section-header
+            [title]="seccion.titulo"
+            [subtitle]="seccion.subtitulo"
+            [centered]="true"
+            [accent]="seccion.id === 'estructura-principal' ? 'gold' : 'steel'">
+          </app-section-header>
+        </div>
+
+        <div class="elementos-grid">
+          @for (elemento of seccion.elementos; track elemento.id) {
+            <div class="elemento-card-wrapper animate-block">
+              <app-elemento-card
+                [tag]="elemento.tag"
+                [title]="elemento.title"
+                [description]="elemento.description"
+                [icon]="elemento.icon"
+                [accent]="elemento.accent"
+                [aplicacionArmeria]="elemento.aplicacionArmeria">
+              </app-elemento-card>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <section class="tips-section animate-block">
+    <div class="tips-section__inner">
+      <app-tips-card
+        [title]="tips.title"
+        [description]="tips.description"
+        [tips]="tips.tips">
+      </app-tips-card>
+    </div>
+  </section>
+
+  <section class="cta-section animate-block">
+    <div class="cta-section__content">
+      <h2 class="cta-title">Explora la estructura del sitio</h2>
+      <p class="cta-text">
+        Utiliza el menú principal para navegar entre secciones, el mapa del sitio para ver la estructura completa
+        o la búsqueda para encontrar información específica sobre normativa, licencias y procedimientos de armería.
+      </p>
+    </div>
+  </section>
+</div>
